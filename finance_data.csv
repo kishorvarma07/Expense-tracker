@@ -1,0 +1,15 @@
+id,date,type,category,amount,description
+1,2026-01-05,Income,Salary,4500.0,Monthly salary
+2,2026-01-10,Expense,Groceries,320.0,Supermarket shopping
+3,2026-01-12,Expense,Utilities,150.0,Electricity and water
+4,2026-01-15,Income,Freelance,520.0,Website design project
+5,2026-02-01,Expense,Transport,95.0,Monthly bus pass
+6,2026-02-03,Expense,Entertainment,60.0,Streaming subscriptions
+7,2026-02-10,Income,Bonus,300.0,Performance bonus
+8,2026-02-17,Expense,Healthcare,120.0,Doctor visit
+9,2026-03-01,Expense,Rent,950.0,Monthly rent payment
+10,2026-03-05,Income,Investments,200.0,Dividend income
+11,2026-06-05,Income,Education,200.0,momy money
+12,2026-06-05,Income,Investments,10000.0,big profiit
+13,2026-06-05,Expense,Investments,50000.0,future requirementss
+14,2026-06-05,Income,profits,100000.0,maja profits

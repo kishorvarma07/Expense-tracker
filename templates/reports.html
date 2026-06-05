@@ -1,0 +1,105 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row g-3">
+  <div class="col-md-8">
+    <div class="card shadow-sm mb-4">
+      <div class="card-body">
+        <form method="get" class="row g-3 align-items-end">
+          <div class="col-md-4">
+            <label class="form-label">Year</label>
+            <select class="form-select" name="year">
+              {% for year_option in years %}
+                <option value="{{ year_option }}" {% if year_option == selected_year %}selected{% endif %}>{{ year_option }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">Month</label>
+            <select class="form-select" name="month">
+              <option value="All" {% if selected_month == 'All' %}selected{% endif %}>All</option>
+              {% for month in range(1, 13) %}
+                <option value="{{ month }}" {% if selected_month == month|string %}selected{% endif %}>{{ month }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="col-md-4">
+            <button type="submit" class="btn btn-primary w-100">Generate</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="row g-3">
+      <div class="col-md-4">
+        <div class="card shadow-sm">
+          <div class="card-body">
+            <h5 class="card-title">Income</h5>
+            <p class="display-6 text-success">${{ report_data.income }}</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card shadow-sm">
+          <div class="card-body">
+            <h5 class="card-title">Expenses</h5>
+            <p class="display-6 text-danger">${{ report_data.expense }}</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card shadow-sm">
+          <div class="card-body">
+            <h5 class="card-title">Savings</h5>
+            <p class="display-6 text-primary">${{ report_data.savings }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h5 class="card-title">Transaction Count</h5>
+        <p class="display-6">{{ report_data.transaction_count }}</p>
+        <hr />
+        <h6>Savings Rate</h6>
+        <p>{{ report_data.savings_percentage }}%</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card shadow-sm mb-4">
+  <div class="card-body">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h5 class="card-title">Category-wise Expense Report</h5>
+      <div>
+        <a href="{{ url_for('export_report', export_format='csv', year=selected_year, month=selected_month) }}" class="btn btn-outline-secondary btn-sm">Export CSV</a>
+        <a href="{{ url_for('export_report', export_format='xlsx', year=selected_year, month=selected_month) }}" class="btn btn-outline-secondary btn-sm">Export Excel</a>
+      </div>
+    </div>
+    <div class="table-responsive">
+      <table class="table table-striped align-middle">
+        <thead>
+          <tr>
+            <th>Category</th>
+            <th>Amount</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in category_report %}
+            <tr>
+              <td>{{ row.category }}</td>
+              <td>${{ '%.2f'|format(row.amount) }}</td>
+            </tr>
+          {% else %}
+            <tr>
+              <td colspan="2" class="text-center">No expense records in this period.</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

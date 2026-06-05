@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row">
+  <div class="col-lg-8">
+    <div class="row g-3">
+      <div class="col-md-6">
+        <div class="card shadow-sm">
+          <div class="card-body">
+            <h5 class="card-title">Total Income</h5>
+            <p class="display-6 text-success">${{ summary.income }}</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="card shadow-sm">
+          <div class="card-body">
+            <h5 class="card-title">Total Expenses</h5>
+            <p class="display-6 text-danger">${{ summary.expense }}</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="card shadow-sm">
+          <div class="card-body">
+            <h5 class="card-title">Total Savings</h5>
+            <p class="display-6 text-primary">${{ summary.savings }}</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="card shadow-sm">
+          <div class="card-body">
+            <h5 class="card-title">Transactions</h5>
+            <p class="display-6">{{ summary.transactions }}</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="card shadow-sm">
+          <div class="card-body">
+            <h5 class="card-title">Savings Percentage</h5>
+            <p class="display-6">{{ summary.savings_percentage }}%</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="card shadow-sm">
+          <div class="card-body">
+            <h5 class="card-title">Health Score</h5>
+            <p class="display-6">{{ summary.health_score }}/100</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-4">
+    <div class="card shadow-sm mb-3">
+      <div class="card-body">
+        <h5 class="card-title">Budget Goal Tracking</h5>
+        <p class="mb-2">Goal: ${{ '%.2f'|format(budget_goal) }}</p>
+        <div class="progress mb-3">
+          <div class="progress-bar" role="progressbar" style="width: {{ progress }}%;" aria-valuenow="{{ progress }}" aria-valuemin="0" aria-valuemax="100">{{ progress }}%</div>
+        </div>
+        <p class="mb-0">Use the Add Income and Add Expense pages to keep the dashboard updated.</p>
+      </div>
+    </div>
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h5 class="card-title">Category Suggestions</h5>
+        <p class="text-muted small">Auto-suggested categories are based on existing transactions.</p>
+        <div class="d-flex flex-wrap gap-2">
+          {% for category in categories[:12] %}
+            <span class="badge bg-secondary">{{ category }}</span>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

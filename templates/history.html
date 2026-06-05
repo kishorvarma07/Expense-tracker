@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card shadow-sm mb-4">
+  <div class="card-body">
+    <form method="get" class="row g-3">
+      <div class="col-md-3">
+        <label class="form-label">Search</label>
+        <input type="search" class="form-control" name="search" value="{{ search_text }}" placeholder="Category, description, date" />
+      </div>
+      <div class="col-md-2">
+        <label class="form-label">Type</label>
+        <select class="form-select" name="type">
+          <option value="">All</option>
+          <option value="Income" {% if selected_type == 'Income' %}selected{% endif %}>Income</option>
+          <option value="Expense" {% if selected_type == 'Expense' %}selected{% endif %}>Expense</option>
+        </select>
+      </div>
+      <div class="col-md-2">
+        <label class="form-label">Category</label>
+        <input list="history-categories" name="category" class="form-control" value="{{ selected_category }}" />
+        <datalist id="history-categories">
+          {% for category in categories %}
+            <option value="{{ category }}"></option>
+          {% endfor %}
+        </datalist>
+      </div>
+      <div class="col-md-2">
+        <label class="form-label">From</label>
+        <input type="date" class="form-control" name="start_date" value="{{ start_date }}" />
+      </div>
+      <div class="col-md-2">
+        <label class="form-label">To</label>
+        <input type="date" class="form-control" name="end_date" value="{{ end_date }}" />
+      </div>
+      <div class="col-md-1 d-flex align-items-end">
+        <button type="submit" class="btn btn-primary w-100">Filter</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="card shadow-sm">
+  <div class="card-body table-responsive">
+    <table class="table table-hover align-middle">
+      <thead>
+        <tr>
+          <th><a href="?sort_by=id&order={{ 'asc' if order=='desc' else 'desc' }}">ID</a></th>
+          <th><a href="?sort_by=date&order={{ 'asc' if order=='desc' else 'desc' }}">Date</a></th>
+          <th>Type</th>
+          <th>Category</th>
+          <th><a href="?sort_by=amount&order={{ 'asc' if order=='desc' else 'desc' }}">Amount</a></th>
+          <th>Description</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for transaction in transactions %}
+          <tr>
+            <td>{{ transaction.id }}</td>
+            <td>{{ transaction.date }}</td>
+            <td>{{ transaction.type }}</td>
+            <td>{{ transaction.category }}</td>
+            <td>${{ transaction.amount }}</td>
+            <td>{{ transaction.description }}</td>
+            <td>
+              <a class="btn btn-sm btn-outline-primary" href="{{ url_for('edit_transaction', tx_id=transaction.id) }}">Edit</a>
+              <form action="{{ url_for('delete_transaction', tx_id=transaction.id) }}" method="post" class="d-inline">
+                <button type="submit" class="btn btn-sm btn-outline-danger" onclick="return confirm('Delete this transaction?');">Delete</button>
+              </form>
+            </td>
+          </tr>
+        {% else %}
+          <tr>
+            <td colspan="7" class="text-center">No matching transactions found.</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
